@@ -1,0 +1,11 @@
+# Retrieval-Augmented Generation (RAG) Fundamentals
+
+Retrieval-Augmented Generation (RAG) is an architectural pattern that enhances the output of Large Language Models (LLMs) by grounding the generation process in external, verified knowledge sources. This reduces hallucinations, provides access to real-time or private information, and allows for source citations.
+
+## Core Pipeline Components
+1. **Document Ingestion & Chunking:** External documents are parsed and divided into smaller, semi-independent chunks (e.g., 500-1000 characters). Overlapping ranges (e.g., 100 characters) are typically used to preserve semantic context at chunk boundaries.
+2. **Embedding Generation:** Each chunk is passed through a dense retriever model (e.g., a sentence-transformer) to generate a high-dimensional vector representation capturing its semantic meaning.
+3. **Vector Database / Indexing:** The embedding vectors, along with the source text chunk and metadata, are indexed in a specialized database (like FAISS, ChromaDB, or Qdrant) designed for fast similarity searching.
+4. **Retrieval (Semantic Search):** When a user asks a question, the query is converted into a vector using the same embedding model. The vector database retrieves the top $k$ chunks that are nearest to the query vector (typically calculated via cosine similarity or L2 Euclidean distance).
+5. **Prompt Augmentation:** The retrieved context chunks are combined with the user's original query into a structured prompt, instructing the LLM to answer the query *only* based on the provided context.
+6. **Generation:** The generator LLM processes the augmented prompt and yields a grounded answer.

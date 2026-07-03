@@ -1,0 +1,10 @@
+# Dynamic 4-bit Quantization and BitsAndBytes
+
+Quantization is the process of mapping continuous infinite values (or high-precision floating points) to a smaller set of discrete values (like 4-bit integers). In large language models, naive quantization often causes severe accuracy degradation because outlier weights (which contain critical information) are clipped or heavily distorted.
+
+## Dynamic 4-bit Quantization (NF4)
+NormalFloat4 (NF4) is an information-theoretically optimal quantization format designed for normally distributed weights, which is typical for LLM parameters. 
+1. **Dynamic Block-wise Scaling:** Instead of scaling the entire weight matrix with a single factor, the matrix is divided into small blocks (e.g., 64 elements). A dynamic scaling factor is calculated for each block, allowing the quantization grid to adjust to local ranges of weight values.
+2. **Double Quantization (DQ):** Quantization constants (the scaling factors themselves) are quantized again in 8-bit format. In block-wise quantization with block size 64, this saves approximately 0.37 bits per parameter, reducing the VRAM footprint without losing accuracy.
+3. **Outlier Preservation (Selective Precision):** Dynamic 4-bit setups identify critical outlier parameters (activations/weights that exceed a certain threshold) and dynamically keep or process them in higher precision formats (like FP16 or BF16) to prevent representation collapse.
+4. **VRAM Footprint:** A standard 8-billion parameter model (such as Llama 3.1 8B) requires ~16 GB of VRAM in FP16. Under NF4 dynamic 4-bit quantization, the model fits into ~5.5 GB of VRAM, making it fully runnable on standard consumer hardware and free cloud services (like Google Colab's 15 GB NVIDIA T4).

@@ -1,0 +1,10 @@
+# Unsloth Optimization and Speedups
+
+Unsloth is an open-source framework designed to accelerate the training and inference of Large Language Models (LLMs). By rewriting key operations into custom Triton kernels and utilizing manual backpropagation, Unsloth achieves significant speedups and memory savings.
+
+## Key Features
+1. **Custom Triton Kernels:** Unsloth replaces PyTorch's native autograd operations for standard layers (like Attention, RoPE, RMSLayernorm, and CrossEntropyLoss) with hand-optimized OpenAI Triton kernels. This eliminates excessive intermediate tensor allocation, saving significant memory.
+2. **Manual Backpropagation:** By manually defining the backward pass derivatives instead of relying on PyTorch's dynamic computational graph, Unsloth avoids storing large activation matrices, which reduces training memory usage by up to 60%.
+3. **Inference Acceleration:** Unsloth's FastLanguageModel supports highly optimized inference, executing up to 2x faster than standard Hugging Face implementations.
+4. **Hardware Compatibility:** Unsloth supports NVIDIA GPUs with compute capability 7.0 or higher (e.g., T4, V100, RTX 30/40 series, A100, H100).
+5. **No Loss in Accuracy:** Unlike aggressive compression techniques, Unsloth preserves 100% mathematical accuracy during fine-tuning compared to standard PyTorch implementations.

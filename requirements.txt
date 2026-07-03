@@ -1,0 +1,10 @@
+# Requirements for Unsloth RAG Pipeline
+# Note: For GPU environments, install torch with CUDA support and matching xformers / bitsandbytes.
+# On Google Colab, see the custom install command in rag_unsloth_4bit.ipynb.
+
+numpy>=1.22.4
+torch>=2.2.0
+sentence-transformers>=2.2.2
+faiss-cpu>=1.7.4
+tqdm>=4.65.0
+huggingface_hub>=0.19.0
